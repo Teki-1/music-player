@@ -2,6 +2,7 @@ import javax.sound.sampled.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.Scanner;
 
 
 public class Main {
@@ -9,10 +10,35 @@ public class Main {
 
         String filePath= "assets/Snake Eater.wav";
         File file = new File(filePath);
-        try(AudioInputStream audioStream= AudioSystem.getAudioInputStream(file)){
+        try(Scanner scanner= new Scanner(System.in);
+            AudioInputStream audioStream= AudioSystem.getAudioInputStream(file)){
+
             Clip clip = AudioSystem.getClip();
             clip.open(audioStream);
-            clip.start();
+
+
+            String response=" ";
+
+            while(!response.equals("Q")){
+                System.out.println("""
+                        P = PLay
+                        S = Stop
+                        R = Reset
+                        Q = Quit
+                        Enter your choice:
+                        """);
+
+                response=scanner.next().toUpperCase();
+
+                switch(response){
+                    case"P"-> clip.start();
+                    case"S"-> clip.stop();
+                    case"R"->clip.setMicrosecondPosition(0);
+                    case"Q"->clip.close();
+                    default -> System.out.println("Invalid choice");
+                }
+
+            }
 
         }
         catch(FileNotFoundException e){
